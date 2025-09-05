@@ -1,48 +1,74 @@
 package com.karlbyland.myspaceshooter
 
 import android.content.Context
-import android.util.Log
-import android.view.SurfaceView
-import kotlinx.coroutines.Runnable
+import android.graphics.Color
 
-class Game(context: Context) : SurfaceView(context), Runnable {
+import android.util.Log
+import android.view.SurfaceHolder
+import android.view.SurfaceView
+
+
+class Game(context: Context) : SurfaceView(context), Runnable, SurfaceHolder.Callback {
     private val TAG = "Game"
     lateinit var gameThread : Thread
     @Volatile var isRunning: Boolean = true
 
+
+    init{
+        holder?.addCallback(this)
+    }
+
     override fun run() {
+        Log.d(TAG, "run()")
         while(isRunning) {
             update()
             render()
+            Thread.sleep(16)
         }
     }
 
     private fun render() {
-        //Lock and acquire a surface to draw to
-        //Draw all entities
-        //Unlock the surface, and post it to the system for drawing
+        val canvas = holder?.lockCanvas() ?: return
+        canvas.drawColor(Color.BLUE)
+        holder.unlockCanvasAndPost(canvas)
+
     }
 
     private fun update() {
         //Updates entities
-        Log.d(TAG, "Update(")
+
     }
 
     fun onPause() {
         //join the thread(Stop the game from processing
-        isRunning = false
-        gameThread.join()
-        Log.d(TAG, "onPause(")
+        Log.d(TAG, "onPause()")
 
     }
 
     fun onResume() {
+
+        Log.d(TAG, "onResume()")
+    }
+
+    override fun surfaceChanged(
+        holder: SurfaceHolder,
+        format: Int,
+        width: Int,
+        height: Int
+    ) {
+        Log.d(TAG, "SurfaceChanged()")
+    }
+
+    override fun surfaceCreated(holder: SurfaceHolder) {
         isRunning = true
         gameThread = Thread(this)
         gameThread.start()
-        Log.d(TAG, "onResume(")
-        //Create a new thread
-        //Set isRunning true
-        //Start the thread
+        Log.d(TAG, "SurfaceCreated()")
+    }
+
+    override fun surfaceDestroyed(holder: SurfaceHolder) {
+        Log.d(TAG, "SurfaceDestroyed()")
+        isRunning = false
+        gameThread.join()
     }
 }
