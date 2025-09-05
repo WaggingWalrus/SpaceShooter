@@ -10,7 +10,7 @@
 
 
     <Button
-        android:id="@+id/button"
+        android:id="@+id/startGameButton"
         android:layout_width="112dp"
         android:layout_height="64dp"
         android:layout_margin="48dp"

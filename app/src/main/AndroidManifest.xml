@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MySpaceShooter">
         <activity
+            android:name=".GameActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape"
+            tools:ignore="DiscouragedApi"
+            />
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:screenOrientation="sensorLandscape"
